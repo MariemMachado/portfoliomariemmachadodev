@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologias | Mariem Machado | Portfólio</title>
+    
+    <!-- Google Fonts: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate on Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        dark: '#0B1220',
+                        card: '#161F30',
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B1220;
+            color: #d1d5db;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de Grain/Ruído */
+        .noise-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* Gradientes de fundo */
+        .glow-1 {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: rgba(34, 197, 94, 0.1);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -10;
+        }
+
+        .glow-2 {
+            position: fixed;
+            bottom: -10%;
+            right: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: rgba(59, 130, 246, 0.1);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -10;
+        }
+
+        /* Barra de progresso customizada */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #22c55e;
+            width: 0%;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+    <div class="noise-bg"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <!-- Navegação -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 md:px-20">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-white">
+            <!-- Link da Logo Atualizado com imagem -->
+            <a href="index.html" class="group font-black text-2xl tracking-tighter flex items-center gap-3 cursor-pointer hover:opacity-80 transition-all relative z-[60]">
+                <div class="relative w-10 h-10 overflow-hidden rounded-lg shadow-lg border border-white/10">
+                    <img src="C:\Users\Bruno\Pictures\Portfolio.jpg" alt="Logo Mariem Machado" class="w-full h-full object-cover">
+                </div>
+                <span class="hidden sm:inline uppercase">MARIEM<span class="text-primary group-hover:animate-pulse">.</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+                <a href="sobre.html" class="text-gray-400 hover:text-white transition-colors relative group">
+                    Sobre <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                </a>
+                <a href="tecnologias.html" class="text-white transition-colors relative">
+                    Tecnologias <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-primary"></span>
+                </a>
+                <a href="projetos.html" class="text-gray-400 hover:text-white transition-colors relative group">
+                    Projetos <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                </a>
+                <a href="https://wa.link/hew432" target="_blank" class="px-5 py-2 border border-primary text-primary rounded-full hover:bg-primary hover:text-dark transition-all">
+                    WhatsApp
+                </a>
+            </div>
+
+            <!-- Botão Mobile -->
+            <button id="menu-btn" class="md:hidden text-2xl focus:outline-none relative z-[60]">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden absolute top-0 left-0 w-full h-screen bg-dark/98 backdrop-blur-2xl px-6 py-32 flex flex-col gap-8 shadow-2xl text-center">
+            <a href="index.html" class="text-3xl font-black text-white">Início</a>
+            <a href="sobre.html" class="text-2xl font-bold text-gray-400 hover:text-white">Sobre</a>
+            <a href="tecnologias.html" class="text-2xl font-bold text-primary">Tecnologias</a>
+            <a href="projetos.html" class="text-2xl font-bold text-gray-400 hover:text-white">Projetos</a>
+            <hr class="border-white/10 w-20 mx-auto">
+            <a href="https://wa.link/3eg6px" class="text-2xl font-bold text-green-500">WhatsApp</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[70vh] flex items-center px-6 md:px-20 pt-20">
+        <div class="max-w-4xl z-10" data-aos="fade-up">
+            <h1 class="text-6xl md:text-8xl font-black text-white tracking-tight leading-[0.9] mb-6">
+                Stack Tecnológica
+            </h1>
+
+            <p class="text-gray-400 text-xl md:text-2xl font-light max-w-2xl leading-relaxed">
+                Descubra todas as tecnologias que domino e como as utilizo para criar soluções incríveis.
+            </p>
+        </div>
+    </section>
+
+    <!-- Tecnologias -->
+    <section class="px-6 md:px-20 py-32 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center md:text-left">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase mb-2 block">Stack Tecnológica</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-white">O que eu domino</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- Skill Items -->
+                <div class="group p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center gap-4 transition-all hover:bg-white/5" data-aos="fade-up">
+                    <i class="fa-brands fa-react text-4xl text-gray-500 group-hover:text-primary transition-colors"></i>
+                    <span class="text-gray-300 font-bold">React</span>
+                </div>
+                <div class="group p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center gap-4 transition-all hover:bg-white/5" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-layer-group text-4xl text-gray-500 group-hover:text-primary transition-colors"></i>
+                    <span class="text-gray-300 font-bold">Next.js</span>
+                </div>
+                <div class="group p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center gap-4 transition-all hover:bg-white/5" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-code text-4xl text-gray-500 group-hover:text-primary transition-colors"></i>
+                    <span class="text-gray-300 font-bold">TypeScript</span>
+                </div>
+                <div class="group p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center gap-4 transition-all hover:bg-white/5" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fa-solid fa-wind text-4xl text-gray-500 group-hover:text-primary transition-colors"></i>
+                    <span class="text-gray-300 font-bold">Tailwind</span>
+                </div>
+                <div class="group p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center gap-4 transition-all hover:bg-white/5" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fa-solid fa-mobile-screen text-4xl text-gray-500 group-hover:text-primary transition-colors"></i>
+                    <span class="text-gray-300 font-bold">Native</span>
+                </div>
+                <div class="group p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center gap-4 transition-all hover:bg-white/5" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fa-brands fa-node-js text-4xl text-gray-500 group-hover:text-primary transition-colors"></i>
+                    <span class="text-gray-300 font-bold">Node.js</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalhes das Tecnologias -->
+    <section class="px-6 md:px-20 py-32">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white">Especializações</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-card/40 backdrop-blur-md p-8 rounded-3xl border border-white/5" data-aos="fade-up">
+                    <div class="text-4xl text-primary mb-4"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Frontend</h3>
+                    <p class="text-gray-400 mb-4">Especialista em criar interfaces responsivas e interativas com React, Next.js e Tailwind CSS.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">React</span>
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">Next.js</span>
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">TypeScript</span>
+                    </div>
+                </div>
+
+                <div class="bg-card/40 backdrop-blur-md p-8 rounded-3xl border border-white/5" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl text-primary mb-4"><i class="fa-solid fa-server"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Backend</h3>
+                    <p class="text-gray-400 mb-4">Desenvolvedor Node.js com experiência em arquitetura escalável e API's RESTful robustas.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">Node.js</span>
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">Express</span>
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="bg-card/40 backdrop-blur-md p-8 rounded-3xl border border-white/5" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl text-primary mb-4"><i class="fa-solid fa-mobile-button"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Mobile</h3>
+                    <p class="text-gray-400 mb-4">Apps nativas e multiplataforma com excelente performance e experiência do usuário.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">React Native</span>
+                        <span class="text-xs px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary">Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="px-6 md:px-20 py-32 bg-black/40 relative overflow-hidden text-center">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            <div data-aos="fade-up">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase mb-2 block">Vamos Conversar?</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-12">Entre em contacto agora</h2>
+            </div>
+            
+            <div class="bg-card p-12 rounded-[2.5rem] border border-white/5 shadow-3xl max-w-2xl w-full" data-aos="zoom-in">
+                <a href="https://wa.link/3eg6px" target="_blank" class="inline-flex items-center gap-3 px-10 py-5 bg-primary text-dark rounded-2xl font-black hover:scale-105 transition-transform text-xl">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> ENVIAR MENSAGEM
+                </a>
+
+                <div class="flex justify-center gap-10 mt-12">
+                    <a href="#" target="_blank" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mariem-machado-018226359" target="_blank" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-20 pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-600 text-xs font-medium">
+            <p>© <span id="year"></span> MARIEM MACHADO. TODOS OS DIREITOS RESERVADOS.</p>
+        </div>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        window.addEventListener('scroll', () => {
+            const progressBar = document.getElementById('progress-bar');
+            const windowScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (windowScroll / height) * 100;
+            progressBar.style.width = scrolled + '%';
+
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/95', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-dark/95', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+    </script>
+</body>
+</html>

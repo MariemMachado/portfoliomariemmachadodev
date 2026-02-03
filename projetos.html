@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | Mariem Machado | Portfólio</title>
+    
+    <!-- Google Fonts: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate on Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        dark: '#0B1220',
+                        card: '#161F30',
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B1220;
+            color: #d1d5db;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de Grain/Ruído */
+        .noise-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Gradientes de fundo */
+        .glow-1 {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: rgba(34, 197, 94, 0.1);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -10;
+        }
+
+        .glow-2 {
+            position: fixed;
+            bottom: -10%;
+            right: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: rgba(59, 130, 246, 0.1);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -10;
+        }
+
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #22c55e;
+            width: 0%;
+            z-index: 100;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+    <div class="noise-bg"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <!-- Navegação -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 md:px-20">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-white">
+            <a href="index.html" class="font-black text-2xl tracking-tighter flex items-center gap-3 cursor-pointer hover:opacity-80 transition-all">
+                <img src="C:\Users\Bruno\Pictures\Portfolio.jpg" alt="Logo Mariem Machado" class="w-10 h-10 object-cover rounded-lg shadow-lg border border-white/10">
+                <span class="hidden sm:inline">MARIEM<span class="text-primary">.</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+                <a href="sobre.html" class="text-gray-400 hover:text-white transition-colors relative group">
+                    Sobre <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                </a>
+                <a href="tecnologias.html" class="text-gray-400 hover:text-white transition-colors relative group">
+                    Tecnologias <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                </a>
+                <a href="projetos.html" class="text-white transition-colors relative">
+                    Projetos <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-primary"></span>
+                </a>
+                <a href="https://wa.link/hew432" target="_blank" class="px-5 py-2 border border-primary text-primary rounded-full hover:bg-primary hover:text-dark transition-all">
+                    WhatsApp
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-dark border-b border-white/10 px-6 py-8 flex flex-col gap-6 shadow-2xl">
+            <a href="sobre.html" class="text-xl font-bold text-white menu-link">Sobre</a>
+            <a href="tecnologias.html" class="text-xl font-bold text-white menu-link">Tecnologias</a>
+            <a href="projetos.html" class="text-xl font-bold text-white menu-link">Projetos</a>
+            <a href="https://wa.link/3eg6px" class="text-xl font-bold text-primary">WhatsApp</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[50vh] flex items-center px-6 md:px-20 pt-32">
+        <div class="max-w-4xl z-10" data-aos="fade-up">
+            <span class="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6 border border-primary/20">Meu Portfólio</span>
+            <h1 class="text-6xl md:text-8xl font-black text-white tracking-tight leading-[0.9] mb-8">
+                Projetos em <span class="text-primary">Destaque</span>
+            </h1>
+            <p class="text-gray-400 text-xl md:text-2xl font-light max-w-2xl leading-relaxed">
+                Uma seleção de soluções digitais focadas em performance, design moderno e experiência do utilizador.
+            </p>
+        </div>
+    </section>
+
+    <!-- Seção de Projetos Principais -->
+    <section class="px-6 md:px-20 py-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projeto 1: E-commerce -->
+                <div class="project-card group bg-card rounded-[2rem] overflow-hidden border border-white/5 hover:border-primary/20 transition-all shadow-2xl hover:-translate-y-3" data-aos="fade-up">
+                    <div class="h-56 bg-[#1b253b] relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-40"></div>
+                        <i class="fa-solid fa-cart-shopping text-7xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-primary mb-3 block uppercase tracking-widest">Web Design</span>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex justify-between items-center">
+                            E-commerce Premium <i class="fa-solid fa-arrow-up-right-from-square text-sm text-gray-600"></i>
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">Interface fluida com foco em conversão e performance extrema para lojas de luxo.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Next.js</span>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Stripe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2: Logística -->
+                <div class="project-card group bg-card rounded-[2rem] overflow-hidden border border-white/5 hover:border-primary/20 transition-all shadow-2xl hover:-translate-y-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 bg-[#1b253b] relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent opacity-40"></div>
+                        <i class="fa-solid fa-truck-fast text-7xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-primary mb-3 block uppercase tracking-widest">Mobile App</span>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex justify-between items-center">
+                            Logística Smart <i class="fa-solid fa-arrow-up-right-from-square text-sm text-gray-600"></i>
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">App nativo para gestão de frotas com rastreamento GPS em tempo real e relatórios.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">React Native</span>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3: SaaS Enterprise -->
+                <div class="project-card group bg-card rounded-[2rem] overflow-hidden border border-white/5 hover:border-primary/20 transition-all shadow-2xl hover:-translate-y-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 bg-[#1b253b] relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-transparent opacity-40"></div>
+                        <i class="fa-solid fa-gears text-7xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-primary mb-3 block uppercase tracking-widest">Sistemas</span>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex justify-between items-center">
+                            Portal SaaS B2B <i class="fa-solid fa-arrow-up-right-from-square text-sm text-gray-600"></i>
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">Automação de processos internos e gestão de dados para grandes indústrias.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">React</span>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 4: EdTech -->
+                <div class="project-card group bg-card rounded-[2rem] overflow-hidden border border-white/5 hover:border-primary/20 transition-all shadow-2xl hover:-translate-y-3" data-aos="fade-up">
+                    <div class="h-56 bg-[#1b253b] relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/20 to-transparent opacity-40"></div>
+                        <i class="fa-solid fa-graduation-cap text-7xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-primary mb-3 block uppercase tracking-widest">Educação</span>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex justify-between items-center">
+                            Plataforma Learn+ <i class="fa-solid fa-arrow-up-right-from-square text-sm text-gray-600"></i>
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">Sistema de gestão de aprendizagem com aulas ao vivo e fórum interativo.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Vue.js</span>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 5: HealthTech -->
+                <div class="project-card group bg-card rounded-[2rem] overflow-hidden border border-white/5 hover:border-primary/20 transition-all shadow-2xl hover:-translate-y-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 bg-[#1b253b] relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-500/20 to-transparent opacity-40"></div>
+                        <i class="fa-solid fa-heart-pulse text-7xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-primary mb-3 block uppercase tracking-widest">Saúde</span>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex justify-between items-center">
+                            Telemedicina 24/7 <i class="fa-solid fa-arrow-up-right-from-square text-sm text-gray-600"></i>
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">Aplicação segura para consultas remotas e gestão de históricos clínicos.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Tailwind</span>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 6: Imobiliário -->
+                <div class="project-card group bg-card rounded-[2rem] overflow-hidden border border-white/5 hover:border-primary/20 transition-all shadow-2xl hover:-translate-y-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 bg-[#1b253b] relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-transparent opacity-40"></div>
+                        <i class="fa-solid fa-house-chimney text-7xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-primary mb-3 block uppercase tracking-widest">Imobiliário</span>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex justify-between items-center">
+                            Portal Casa Ideal <i class="fa-solid fa-arrow-up-right-from-square text-sm text-gray-600"></i>
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">Filtros avançados e tours virtuais 360º para o mercado imobiliário premium.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Three.js</span>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-white/5 rounded-lg text-gray-300 border border-white/5 uppercase">Nuxt.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outros Projetos (Estilo Lista) -->
+            <div class="mt-24 pt-16 border-t border-white/10">
+                <div class="flex items-center justify-between mb-12">
+                    <h2 class="text-3xl font-bold text-white">Mais Iniciativas</h2>
+                    <div class="h-px flex-1 bg-white/10 mx-8 hidden md:block"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-card/40 backdrop-blur-md rounded-2xl border border-white/5 hover:border-primary/30 transition-all flex justify-between items-center group" data-aos="fade-left">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Landing Page Institucional</h3>
+                            <p class="text-gray-400 text-sm">Design moderno para agência de marketing.</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <span class="text-[10px] font-bold px-2 py-1 bg-primary/10 text-primary rounded">TAILWIND</span>
+                            <i class="fa-solid fa-circle-arrow-right text-gray-600 group-hover:text-primary transition-colors text-xl"></i>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-card/40 backdrop-blur-md rounded-2xl border border-white/5 hover:border-primary/30 transition-all flex justify-between items-center group" data-aos="fade-right" data-aos-delay="100">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Dashboard Financeiro</h3>
+                            <p class="text-gray-400 text-sm">Visualização de dados complexos em tempo real.</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <span class="text-[10px] font-bold px-2 py-1 bg-primary/10 text-primary rounded">CHART.JS</span>
+                            <i class="fa-solid fa-circle-arrow-right text-gray-600 group-hover:text-primary transition-colors text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="px-6 md:px-20 py-24 bg-black/40 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+            <div data-aos="fade-up">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase mb-4 block">Disponível para novos projetos</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-12">Vamos construir algo incrível juntos?</h2>
+            </div>
+            
+            <div class="bg-card p-8 md:p-12 rounded-[2.5rem] border border-white/5 shadow-3xl max-w-2xl w-full" data-aos="zoom-in">
+                <a href="https://wa.link/3eg6px" target="_blank" class="inline-flex items-center gap-3 px-10 py-5 bg-primary text-dark rounded-2xl font-black hover:scale-105 active:scale-95 transition-all text-xl">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> ENVIAR MENSAGEM
+                </a>
+
+                <div class="flex justify-center gap-10 mt-12">
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mariem-machado-018226359" target="_blank" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-20 pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-500 text-xs font-medium">
+            <p>© <span id="year"></span> MARIEM MACHADO. TODOS OS DIREITOS RESERVADOS.</p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white transition-colors">PRIVACIDADE</a>
+                <a href="#" class="hover:text-white transition-colors">COOKIES</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        window.addEventListener('scroll', () => {
+            const progressBar = document.getElementById('progress-bar');
+            const windowScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (windowScroll / height) * 100;
+            progressBar.style.width = scrolled + '%';
+
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/95', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-dark/95', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+    </script>
+</body>
+</html>
